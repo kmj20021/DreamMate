@@ -15,12 +15,12 @@ public class MainActivity extends Activity {
 
         // Layout: vertical with TextView and Button
         TextView tv = new TextView(this);
-        tv.setText("알림 접근 권한을 허용해 주세요.");
+        tv.setText("알림 접근 권한을 허용해 주세요!");
         tv.setTextSize(20);
         tv.setPadding(40, 100, 40, 20);
 
         Button btn = new Button(this);
-        btn.setText("권한 설정 바로가기");
+        btn.setText("권한 설정 바로 가기");
         btn.setOnClickListener(v -> {
             Intent intent = new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS);
             startActivity(intent);

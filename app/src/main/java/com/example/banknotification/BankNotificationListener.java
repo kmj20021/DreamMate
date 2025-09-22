@@ -2,23 +2,21 @@ package com.example.banknotification;
 
 import android.service.notification.NotificationListenerService;
 import android.service.notification.StatusBarNotification;
-import android.os.Environment;
 import android.util.Log; // <--- 로그 출력을 위해 import 추가
 import org.json.JSONObject;
 import java.io.File;
 import java.io.FileWriter;
-import java.text.SimpleDateFormat;
-import java.util.Date;
+
 
 public class BankNotificationListener extends NotificationListenerService {
 
-    // 우리won뱅킹 패키지명 (2023년 기준, 실제 앱 패키지 확인 필요)
+    // 우리won뱅킹 패키지명 (2023년 기준, 실제 앱 패키지 인지 확인 필요)
     private static final String BANK_PACKAGE = "com.wooribank.smart.npib";
 
     @Override
     public void onNotificationPosted(StatusBarNotification sbn) {
-        Log.d("BankNotificationListener", "onNotificationPosted called! Package: " + sbn.getPackageName());
-        Log.d("BankNotificationListener", "알림 패키지명: " + sbn.getPackageName());
+        Log.d("BankNotificationListener", "onNotificationPosted called!! Package: " + sbn.getPackageName());
+        Log.d("BankNotificationListener", "알림 패키지명 : " + sbn.getPackageName());
         // Only target our bank app
         if (!sbn.getPackageName().equals(BANK_PACKAGE)) return;
 
@@ -28,7 +26,7 @@ public class BankNotificationListener extends NotificationListenerService {
         } else if (sbn.getNotification().extras.containsKey("android.bigText")) {
             text = sbn.getNotification().extras.getCharSequence("android.bigText").toString();
         }
-        Log.d("BankNotificationListener", "알림 내용: " + text);
+        Log.d("BankNotificationListener", "알림 내용 : " + text);
 
         if (text == null || !text.startsWith("[입금]")) return;
 
@@ -62,7 +60,7 @@ public class BankNotificationListener extends NotificationListenerService {
             fw.close();
             Log.d("BankNotificationListener", "Saved deposit JSON to file!");
         } catch (Exception e) {
-            Log.e("BankNotificationListener", "Error saving JSON: " + e.getMessage());
+            Log.e("BankNotificationListener", "Error saving JSON : " + e.getMessage());
             e.printStackTrace();
         }
     }

@@ -15,14 +15,14 @@ public class BankDepositParser {
         if (m.find() && m.groupCount() == 6) {
             return new BankDeposit(
                     m.group(1), // 입금
-                    m.group(2), // 입금자이름
-                    m.group(3), // 입금금액
-                    m.group(4), // 계좌번호(마스킹)
+                    m.group(2), // 입금자 이름
+                    m.group(3), // 입금 금액
+                    m.group(4), // 계좌 번호(마스킹)
                     m.group(5), // 잔액
                     m.group(6)  // 날짜
             );
         }
-        Log.e("BankDepositParser", "파싱 실패! 알림 원문: " + text); // ★ 추가된 부분
+        Log.e("BankDepositParser", "파싱 실패.. 알림 원문: " + text); // ★ 추가된 부분
         return null;
     }
 }
